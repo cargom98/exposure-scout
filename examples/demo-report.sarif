@@ -1,0 +1,1276 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "exposure-scout",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/cargom98/exposure-scout",
+          "rules": [
+            {
+              "id": "exposure-scout/ec2/security-group",
+              "name": "ec2_security_group",
+              "shortDescription": {
+                "text": "ec2 security-group exposure"
+              },
+              "helpUri": "https://github.com/cargom98/exposure-scout"
+            },
+            {
+              "id": "exposure-scout/lambda/function-url",
+              "name": "lambda_function_url",
+              "shortDescription": {
+                "text": "lambda function-url exposure"
+              },
+              "helpUri": "https://github.com/cargom98/exposure-scout"
+            },
+            {
+              "id": "exposure-scout/eks/cluster",
+              "name": "eks_cluster",
+              "shortDescription": {
+                "text": "eks cluster exposure"
+              },
+              "helpUri": "https://github.com/cargom98/exposure-scout"
+            },
+            {
+              "id": "exposure-scout/route53/dangling-dns",
+              "name": "route53_dangling_dns",
+              "shortDescription": {
+                "text": "route53 dangling-dns exposure"
+              },
+              "helpUri": "https://github.com/cargom98/exposure-scout"
+            },
+            {
+              "id": "exposure-scout/s3/bucket",
+              "name": "s3_bucket",
+              "shortDescription": {
+                "text": "s3 bucket exposure"
+              },
+              "helpUri": "https://github.com/cargom98/exposure-scout"
+            },
+            {
+              "id": "exposure-scout/opensearch/domain",
+              "name": "opensearch_domain",
+              "shortDescription": {
+                "text": "opensearch domain exposure"
+              },
+              "helpUri": "https://github.com/cargom98/exposure-scout"
+            },
+            {
+              "id": "exposure-scout/apigateway/rest-api",
+              "name": "apigateway_rest_api",
+              "shortDescription": {
+                "text": "apigateway rest-api exposure"
+              },
+              "helpUri": "https://github.com/cargom98/exposure-scout"
+            },
+            {
+              "id": "exposure-scout/apigateway/websocket-api",
+              "name": "apigateway_websocket_api",
+              "shortDescription": {
+                "text": "apigateway websocket-api exposure"
+              },
+              "helpUri": "https://github.com/cargom98/exposure-scout"
+            },
+            {
+              "id": "exposure-scout/ec2/instance",
+              "name": "ec2_instance",
+              "shortDescription": {
+                "text": "ec2 instance exposure"
+              },
+              "helpUri": "https://github.com/cargom98/exposure-scout"
+            },
+            {
+              "id": "exposure-scout/elb/application-load-balancer",
+              "name": "elb_application_load_balancer",
+              "shortDescription": {
+                "text": "elb application-load-balancer exposure"
+              },
+              "helpUri": "https://github.com/cargom98/exposure-scout"
+            },
+            {
+              "id": "exposure-scout/rds/db-instance",
+              "name": "rds_db_instance",
+              "shortDescription": {
+                "text": "rds db-instance exposure"
+              },
+              "helpUri": "https://github.com/cargom98/exposure-scout"
+            },
+            {
+              "id": "exposure-scout/elb/classic-load-balancer",
+              "name": "elb_classic_load_balancer",
+              "shortDescription": {
+                "text": "elb classic-load-balancer exposure"
+              },
+              "helpUri": "https://github.com/cargom98/exposure-scout"
+            },
+            {
+              "id": "exposure-scout/cloudfront/distribution",
+              "name": "cloudfront_distribution",
+              "shortDescription": {
+                "text": "cloudfront distribution exposure"
+              },
+              "helpUri": "https://github.com/cargom98/exposure-scout"
+            },
+            {
+              "id": "exposure-scout/ec2/elastic-ip",
+              "name": "ec2_elastic_ip",
+              "shortDescription": {
+                "text": "ec2 elastic-ip exposure"
+              },
+              "helpUri": "https://github.com/cargom98/exposure-scout"
+            },
+            {
+              "id": "exposure-scout/elb/network-load-balancer",
+              "name": "elb_network_load_balancer",
+              "shortDescription": {
+                "text": "elb network-load-balancer exposure"
+              },
+              "helpUri": "https://github.com/cargom98/exposure-scout"
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "startTimeUtc": "2026-12-31T19:19:06+00:00",
+          "endTimeUtc": "2026-12-31T19:19:12+00:00",
+          "toolExecutionNotifications": []
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "exposure-scout/ec2/security-group",
+          "level": "error",
+          "message": {
+            "text": "[critical] security group allows inbound traffic from 0.0.0.0/0 or ::/0 - sg-49d7495a9265326c3 (account 678118805379 prod, us-east-1); confirmation: skipped"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "sg-49d7495a9265326c3",
+                  "fullyQualifiedName": "arn:aws:ec2:us-east-1:678118805379:security-group/sg-49d7495a9265326c3",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "678118805379:us-east-1:ec2:security-group:sg-49d7495a9265326c3"
+          },
+          "properties": {
+            "severity": "critical",
+            "baseSeverity": "critical",
+            "accountId": "678118805379",
+            "accountName": "prod",
+            "region": "us-east-1",
+            "hosts": [],
+            "owner": {
+              "account_id": "678118805379",
+              "account_name": "prod"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "skipped",
+            "tags": {
+              "exposure-scout": [
+                "critical",
+                "ec2"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/lambda/function-url",
+          "level": "error",
+          "message": {
+            "text": "[critical] Lambda function URL with AuthType NONE (no authentication) - webhook-receiver (account 678118805379 prod, us-east-1); confirmation: confirmed-reachable"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "webhook-receiver",
+                  "fullyQualifiedName": "arn:aws:lambda:us-east-1:678118805379:function:webhook-receiver",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "678118805379:us-east-1:lambda:function-url:webhook-receiver"
+          },
+          "properties": {
+            "severity": "critical",
+            "baseSeverity": "critical",
+            "accountId": "678118805379",
+            "accountName": "prod",
+            "region": "us-east-1",
+            "hosts": [
+              "a78511ab28a742fbacfbcdf63a1936e6.lambda-url.us-east-1.on.aws"
+            ],
+            "owner": {
+              "account_id": "678118805379",
+              "account_name": "prod",
+              "app": "webhooks",
+              "owner": "integrations"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "confirmed-reachable",
+            "tags": {
+              "exposure-scout": [
+                "critical",
+                "lambda"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/ec2/security-group",
+          "level": "error",
+          "message": {
+            "text": "[critical] security group allows inbound traffic from 0.0.0.0/0 or ::/0 - sg-317cdf8e866903306 (account 955028756169 dev, eu-west-1); confirmation: skipped"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "sg-317cdf8e866903306",
+                  "fullyQualifiedName": "arn:aws:ec2:eu-west-1:955028756169:security-group/sg-317cdf8e866903306",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "955028756169:eu-west-1:ec2:security-group:sg-317cdf8e866903306"
+          },
+          "properties": {
+            "severity": "critical",
+            "baseSeverity": "critical",
+            "accountId": "955028756169",
+            "accountName": "dev",
+            "region": "eu-west-1",
+            "hosts": [],
+            "owner": {
+              "account_id": "955028756169",
+              "account_name": "dev"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "skipped",
+            "tags": {
+              "exposure-scout": [
+                "critical",
+                "ec2"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/eks/cluster",
+          "level": "error",
+          "message": {
+            "text": "[high] EKS public API endpoint open to 0.0.0.0/0 - prod-cluster (account 678118805379 prod, us-east-1); confirmation: confirmed-reachable"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "prod-cluster",
+                  "fullyQualifiedName": "arn:aws:eks:us-east-1:678118805379:cluster/prod-cluster",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "678118805379:us-east-1:eks:cluster:prod-cluster"
+          },
+          "properties": {
+            "severity": "high",
+            "baseSeverity": "high",
+            "accountId": "678118805379",
+            "accountName": "prod",
+            "region": "us-east-1",
+            "hosts": [
+              "twduvhxj1m4xckc6e0cv.qsd.us-east-1.eks.amazonaws.com"
+            ],
+            "owner": {
+              "account_id": "678118805379",
+              "account_name": "prod",
+              "app": "platform",
+              "team": "platform"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "confirmed-reachable",
+            "tags": {
+              "exposure-scout": [
+                "high",
+                "eks"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/route53/dangling-dns",
+          "level": "error",
+          "message": {
+            "text": "[high] DNS record points at s3-website target example-retired-assets.s3-website-us-east-1.amazonaws.com that was not found in the scanned accounts (possible subdomain takeover if the target can be re-registered) - assets-old.example.com/CNAME (account 678118805379 prod, global); confirmation: unresolved"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "assets-old.example.com/CNAME",
+                  "fullyQualifiedName": "678118805379:global:route53:dangling-dns:assets-old.example.com/CNAME",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "678118805379:global:route53:dangling-dns:assets-old.example.com/CNAME"
+          },
+          "properties": {
+            "severity": "high",
+            "baseSeverity": "high",
+            "accountId": "678118805379",
+            "accountName": "prod",
+            "region": "global",
+            "hosts": [
+              "assets-old.example.com"
+            ],
+            "owner": {
+              "account_id": "678118805379",
+              "account_name": "prod"
+            },
+            "dnsRecords": [
+              "assets-old.example.com (CNAME)"
+            ],
+            "confirmationStatus": "unresolved",
+            "tags": {
+              "exposure-scout": [
+                "high",
+                "route53"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/route53/dangling-dns",
+          "level": "error",
+          "message": {
+            "text": "[high] DNS record points at cloudfront target d111111abcdef8.cloudfront.net that was not found in the scanned accounts (possible subdomain takeover if the target can be re-registered) - legacy-cdn.example.com/CNAME (account 678118805379 prod, global); confirmation: unresolved"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "legacy-cdn.example.com/CNAME",
+                  "fullyQualifiedName": "678118805379:global:route53:dangling-dns:legacy-cdn.example.com/CNAME",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "678118805379:global:route53:dangling-dns:legacy-cdn.example.com/CNAME"
+          },
+          "properties": {
+            "severity": "high",
+            "baseSeverity": "high",
+            "accountId": "678118805379",
+            "accountName": "prod",
+            "region": "global",
+            "hosts": [
+              "legacy-cdn.example.com"
+            ],
+            "owner": {
+              "account_id": "678118805379",
+              "account_name": "prod"
+            },
+            "dnsRecords": [
+              "legacy-cdn.example.com (CNAME)"
+            ],
+            "confirmationStatus": "unresolved",
+            "tags": {
+              "exposure-scout": [
+                "high",
+                "route53"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/route53/dangling-dns",
+          "level": "error",
+          "message": {
+            "text": "[high] DNS record points at elb target portal-lb-1234567890.us-east-1.elb.amazonaws.com that was not found in the scanned accounts (possible subdomain takeover if the target can be re-registered) - old-portal.example.com/CNAME (account 678118805379 prod, global); confirmation: unresolved"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "old-portal.example.com/CNAME",
+                  "fullyQualifiedName": "678118805379:global:route53:dangling-dns:old-portal.example.com/CNAME",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "678118805379:global:route53:dangling-dns:old-portal.example.com/CNAME"
+          },
+          "properties": {
+            "severity": "high",
+            "baseSeverity": "high",
+            "accountId": "678118805379",
+            "accountName": "prod",
+            "region": "global",
+            "hosts": [
+              "old-portal.example.com"
+            ],
+            "owner": {
+              "account_id": "678118805379",
+              "account_name": "prod"
+            },
+            "dnsRecords": [
+              "old-portal.example.com (CNAME)"
+            ],
+            "confirmationStatus": "unresolved",
+            "tags": {
+              "exposure-scout": [
+                "high",
+                "route53"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/s3/bucket",
+          "level": "error",
+          "message": {
+            "text": "[high] public S3 bucket: bucket policy grants public access - example-prod-assets (account 678118805379 prod, us-east-1); confirmation: confirmed-reachable"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "example-prod-assets",
+                  "fullyQualifiedName": "arn:aws:s3:::example-prod-assets",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "678118805379:us-east-1:s3:bucket:example-prod-assets"
+          },
+          "properties": {
+            "severity": "high",
+            "baseSeverity": "high",
+            "accountId": "678118805379",
+            "accountName": "prod",
+            "region": "us-east-1",
+            "hosts": [
+              "example-prod-assets.s3.us-east-1.amazonaws.com"
+            ],
+            "owner": {
+              "account_id": "678118805379",
+              "account_name": "prod",
+              "app": "shop",
+              "team": "commerce"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "confirmed-reachable",
+            "tags": {
+              "exposure-scout": [
+                "high",
+                "s3"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/opensearch/domain",
+          "level": "error",
+          "message": {
+            "text": "[high] OpenSearch domain is not in a VPC (public endpoint) - dev-search (account 955028756169 dev, eu-west-1); confirmation: confirmed-reachable"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "dev-search",
+                  "fullyQualifiedName": "arn:aws:es:eu-west-1:955028756169:domain/dev-search",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "955028756169:eu-west-1:opensearch:domain:dev-search"
+          },
+          "properties": {
+            "severity": "high",
+            "baseSeverity": "high",
+            "accountId": "955028756169",
+            "accountName": "dev",
+            "region": "eu-west-1",
+            "hosts": [
+              "dev-search.eu-west-1.es.amazonaws.com"
+            ],
+            "owner": {
+              "account_id": "955028756169",
+              "account_name": "dev"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "confirmed-reachable",
+            "tags": {
+              "exposure-scout": [
+                "high",
+                "opensearch"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/s3/bucket",
+          "level": "error",
+          "message": {
+            "text": "[high] public S3 bucket: bucket ACL grants public access - example-dev-public-acl (account 955028756169 dev, eu-west-1); confirmation: confirmed-reachable"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "example-dev-public-acl",
+                  "fullyQualifiedName": "arn:aws:s3:::example-dev-public-acl",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "955028756169:eu-west-1:s3:bucket:example-dev-public-acl"
+          },
+          "properties": {
+            "severity": "high",
+            "baseSeverity": "high",
+            "accountId": "955028756169",
+            "accountName": "dev",
+            "region": "eu-west-1",
+            "hosts": [
+              "example-dev-public-acl.s3.eu-west-1.amazonaws.com"
+            ],
+            "owner": {
+              "account_id": "955028756169",
+              "account_name": "dev"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "confirmed-reachable",
+            "tags": {
+              "exposure-scout": [
+                "high",
+                "s3"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/apigateway/rest-api",
+          "level": "warning",
+          "message": {
+            "text": "[medium] public REST API endpoint - 3bjd1pxjrv (account 678118805379 prod, us-east-1); confirmation: confirmed-reachable"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "3bjd1pxjrv",
+                  "fullyQualifiedName": "arn:aws:apigateway:us-east-1::/restapis/3bjd1pxjrv",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "678118805379:us-east-1:apigateway:rest-api:3bjd1pxjrv"
+          },
+          "properties": {
+            "severity": "medium",
+            "baseSeverity": "medium",
+            "accountId": "678118805379",
+            "accountName": "prod",
+            "region": "us-east-1",
+            "hosts": [
+              "3bjd1pxjrv.execute-api.us-east-1.amazonaws.com"
+            ],
+            "owner": {
+              "account_id": "678118805379",
+              "account_name": "prod",
+              "app": "orders",
+              "team": "commerce"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "confirmed-reachable",
+            "tags": {
+              "exposure-scout": [
+                "medium",
+                "apigateway"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/apigateway/websocket-api",
+          "level": "warning",
+          "message": {
+            "text": "[medium] public WEBSOCKET API endpoint - nkkucrdu (account 678118805379 prod, us-east-1); confirmation: confirmed-reachable"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "nkkucrdu",
+                  "fullyQualifiedName": "arn:aws:apigateway:us-east-1::/apis/nkkucrdu",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "678118805379:us-east-1:apigateway:websocket-api:nkkucrdu"
+          },
+          "properties": {
+            "severity": "medium",
+            "baseSeverity": "medium",
+            "accountId": "678118805379",
+            "accountName": "prod",
+            "region": "us-east-1",
+            "hosts": [
+              "nkkucrdu.execute-api.us-east-1.amazonaws.com"
+            ],
+            "owner": {
+              "account_id": "678118805379",
+              "account_name": "prod",
+              "app": "events",
+              "team": "platform"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "confirmed-reachable",
+            "tags": {
+              "exposure-scout": [
+                "medium",
+                "apigateway"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/ec2/instance",
+          "level": "warning",
+          "message": {
+            "text": "[medium] EC2 instance with a public IP address - i-a6b7672b485a0c614 (account 678118805379 prod, us-east-1); confirmation: filtered"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "i-a6b7672b485a0c614",
+                  "fullyQualifiedName": "arn:aws:ec2:us-east-1:678118805379:instance/i-a6b7672b485a0c614",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "678118805379:us-east-1:ec2:instance:i-a6b7672b485a0c614"
+          },
+          "properties": {
+            "severity": "medium",
+            "baseSeverity": "high",
+            "accountId": "678118805379",
+            "accountName": "prod",
+            "region": "us-east-1",
+            "hosts": [
+              "54.214.163.188"
+            ],
+            "owner": {
+              "account_id": "678118805379",
+              "account_name": "prod",
+              "app": "bastion",
+              "owner": "infra",
+              "environment": "prod"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "filtered",
+            "tags": {
+              "exposure-scout": [
+                "medium",
+                "ec2"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/ec2/security-group",
+          "level": "warning",
+          "message": {
+            "text": "[medium] security group allows inbound traffic from 0.0.0.0/0 or ::/0 - sg-8de9af779685b9686 (account 678118805379 prod, us-east-1); confirmation: skipped"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "sg-8de9af779685b9686",
+                  "fullyQualifiedName": "arn:aws:ec2:us-east-1:678118805379:security-group/sg-8de9af779685b9686",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "678118805379:us-east-1:ec2:security-group:sg-8de9af779685b9686"
+          },
+          "properties": {
+            "severity": "medium",
+            "baseSeverity": "medium",
+            "accountId": "678118805379",
+            "accountName": "prod",
+            "region": "us-east-1",
+            "hosts": [],
+            "owner": {
+              "account_id": "678118805379",
+              "account_name": "prod"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "skipped",
+            "tags": {
+              "exposure-scout": [
+                "medium",
+                "ec2"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/elb/application-load-balancer",
+          "level": "warning",
+          "message": {
+            "text": "[medium] internet-facing load balancer - shop-alb (account 678118805379 prod, us-east-1); confirmation: confirmed-reachable"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "shop-alb",
+                  "fullyQualifiedName": "arn:aws:elasticloadbalancing:us-east-1:678118805379:loadbalancer/app/shop-alb/52b3d4a7d58c5f1e",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "678118805379:us-east-1:elb:application-load-balancer:shop-alb"
+          },
+          "properties": {
+            "severity": "medium",
+            "baseSeverity": "medium",
+            "accountId": "678118805379",
+            "accountName": "prod",
+            "region": "us-east-1",
+            "hosts": [
+              "shop-alb-1.us-east-1.elb.amazonaws.com"
+            ],
+            "owner": {
+              "account_id": "678118805379",
+              "account_name": "prod",
+              "app": "shop",
+              "team": "commerce",
+              "environment": "prod"
+            },
+            "dnsRecords": [
+              "shop.example.com (A alias)"
+            ],
+            "confirmationStatus": "confirmed-reachable",
+            "tags": {
+              "exposure-scout": [
+                "medium",
+                "elb"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/rds/db-instance",
+          "level": "warning",
+          "message": {
+            "text": "[medium] RDS DB instance is publicly accessible - legacy-reporting (account 678118805379 prod, us-east-1); confirmation: filtered"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "legacy-reporting",
+                  "fullyQualifiedName": "arn:aws:rds:us-east-1:678118805379:db:legacy-reporting",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "678118805379:us-east-1:rds:db-instance:legacy-reporting"
+          },
+          "properties": {
+            "severity": "medium",
+            "baseSeverity": "high",
+            "accountId": "678118805379",
+            "accountName": "prod",
+            "region": "us-east-1",
+            "hosts": [
+              "legacy-reporting.aaaaaaaaaa.us-east-1.rds.amazonaws.com"
+            ],
+            "owner": {
+              "account_id": "678118805379",
+              "account_name": "prod",
+              "app": "reporting",
+              "team": "analytics"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "filtered",
+            "tags": {
+              "exposure-scout": [
+                "medium",
+                "rds"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/ec2/instance",
+          "level": "warning",
+          "message": {
+            "text": "[medium] EC2 instance with a public IP address - i-8353e4b823d1b8187 (account 955028756169 dev, eu-west-1); confirmation: filtered"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "i-8353e4b823d1b8187",
+                  "fullyQualifiedName": "arn:aws:ec2:eu-west-1:955028756169:instance/i-8353e4b823d1b8187",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "955028756169:eu-west-1:ec2:instance:i-8353e4b823d1b8187"
+          },
+          "properties": {
+            "severity": "medium",
+            "baseSeverity": "high",
+            "accountId": "955028756169",
+            "accountName": "dev",
+            "region": "eu-west-1",
+            "hosts": [
+              "54.214.46.219"
+            ],
+            "owner": {
+              "account_id": "955028756169",
+              "account_name": "dev",
+              "app": "sandbox",
+              "owner": "dev",
+              "environment": "dev"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "filtered",
+            "tags": {
+              "exposure-scout": [
+                "medium",
+                "ec2"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/eks/cluster",
+          "level": "warning",
+          "message": {
+            "text": "[medium] EKS public API endpoint restricted by CIDR - dev-cluster (account 955028756169 dev, eu-west-1); confirmation: confirmed-reachable"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "dev-cluster",
+                  "fullyQualifiedName": "arn:aws:eks:eu-west-1:955028756169:cluster/dev-cluster",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "955028756169:eu-west-1:eks:cluster:dev-cluster"
+          },
+          "properties": {
+            "severity": "medium",
+            "baseSeverity": "medium",
+            "accountId": "955028756169",
+            "accountName": "dev",
+            "region": "eu-west-1",
+            "hosts": [
+              "twduvhxj1m4xckc6e0cv.qsd.eu-west-1.eks.amazonaws.com"
+            ],
+            "owner": {
+              "account_id": "955028756169",
+              "account_name": "dev",
+              "environment": "dev"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "confirmed-reachable",
+            "tags": {
+              "exposure-scout": [
+                "medium",
+                "eks"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/elb/classic-load-balancer",
+          "level": "warning",
+          "message": {
+            "text": "[medium] internet-facing classic load balancer - dev-classic (account 955028756169 dev, eu-west-1); confirmation: confirmed-reachable"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "dev-classic",
+                  "fullyQualifiedName": "955028756169:eu-west-1:elb:classic-load-balancer:dev-classic",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "955028756169:eu-west-1:elb:classic-load-balancer:dev-classic"
+          },
+          "properties": {
+            "severity": "medium",
+            "baseSeverity": "medium",
+            "accountId": "955028756169",
+            "accountName": "dev",
+            "region": "eu-west-1",
+            "hosts": [
+              "dev-classic.us-east-1.elb.amazonaws.com"
+            ],
+            "owner": {
+              "account_id": "955028756169",
+              "account_name": "dev"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "confirmed-reachable",
+            "tags": {
+              "exposure-scout": [
+                "medium",
+                "elb"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/rds/db-instance",
+          "level": "warning",
+          "message": {
+            "text": "[medium] RDS DB instance is publicly accessible - dev-db (account 955028756169 dev, eu-west-1); confirmation: filtered"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "dev-db",
+                  "fullyQualifiedName": "arn:aws:rds:eu-west-1:955028756169:db:dev-db",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "955028756169:eu-west-1:rds:db-instance:dev-db"
+          },
+          "properties": {
+            "severity": "medium",
+            "baseSeverity": "high",
+            "accountId": "955028756169",
+            "accountName": "dev",
+            "region": "eu-west-1",
+            "hosts": [
+              "dev-db.aaaaaaaaaa.eu-west-1.rds.amazonaws.com"
+            ],
+            "owner": {
+              "account_id": "955028756169",
+              "account_name": "dev",
+              "app": "sandbox",
+              "environment": "dev"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "filtered",
+            "tags": {
+              "exposure-scout": [
+                "medium",
+                "rds"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/cloudfront/distribution",
+          "level": "note",
+          "message": {
+            "text": "[low] CloudFront distribution - FVUPCNJODN9IL (account 678118805379 prod, global); confirmation: confirmed-reachable"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "FVUPCNJODN9IL",
+                  "fullyQualifiedName": "arn:aws:cloudfront::678118805379:distribution/FVUPCNJODN9IL",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "678118805379:global:cloudfront:distribution:FVUPCNJODN9IL"
+          },
+          "properties": {
+            "severity": "low",
+            "baseSeverity": "low",
+            "accountId": "678118805379",
+            "accountName": "prod",
+            "region": "global",
+            "hosts": [
+              "x78fv8mgti0vm.cloudfront.net"
+            ],
+            "owner": {
+              "account_id": "678118805379",
+              "account_name": "prod"
+            },
+            "dnsRecords": [
+              "www.example.com (A alias)"
+            ],
+            "confirmationStatus": "confirmed-reachable",
+            "tags": {
+              "exposure-scout": [
+                "low",
+                "cloudfront"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/ec2/elastic-ip",
+          "level": "note",
+          "message": {
+            "text": "[low] Elastic IP not associated with an instance - eipalloc-548454324eef26388 (account 955028756169 dev, eu-west-1); confirmation: confirmed-reachable"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "eipalloc-548454324eef26388",
+                  "fullyQualifiedName": "955028756169:eu-west-1:ec2:elastic-ip:eipalloc-548454324eef26388",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "955028756169:eu-west-1:ec2:elastic-ip:eipalloc-548454324eef26388"
+          },
+          "properties": {
+            "severity": "low",
+            "baseSeverity": "low",
+            "accountId": "955028756169",
+            "accountName": "dev",
+            "region": "eu-west-1",
+            "hosts": [
+              "127.122.62.86"
+            ],
+            "owner": {
+              "account_id": "955028756169",
+              "account_name": "dev"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "confirmed-reachable",
+            "tags": {
+              "exposure-scout": [
+                "low",
+                "ec2"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/elb/network-load-balancer",
+          "level": "note",
+          "message": {
+            "text": "[info] internet-facing load balancer - payments-nlb (account 678118805379 prod, us-east-1); confirmation: unreachable"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "payments-nlb",
+                  "fullyQualifiedName": "arn:aws:elasticloadbalancing:us-east-1:678118805379:loadbalancer/app/payments-nlb/58241603a7fb7cf3",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "678118805379:us-east-1:elb:network-load-balancer:payments-nlb"
+          },
+          "properties": {
+            "severity": "info",
+            "baseSeverity": "medium",
+            "accountId": "678118805379",
+            "accountName": "prod",
+            "region": "us-east-1",
+            "hosts": [
+              "payments-nlb-1.us-east-1.elb.amazonaws.com"
+            ],
+            "owner": {
+              "account_id": "678118805379",
+              "account_name": "prod",
+              "app": "payments",
+              "team": "payments",
+              "environment": "prod"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "unreachable",
+            "tags": {
+              "exposure-scout": [
+                "info",
+                "elb"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "exposure-scout/lambda/function-url",
+          "level": "note",
+          "message": {
+            "text": "[info] Lambda function URL with AuthType AWS_IAM - report-export (account 678118805379 prod, us-east-1); confirmation: unreachable"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "report-export",
+                  "fullyQualifiedName": "arn:aws:lambda:us-east-1:678118805379:function:report-export",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "exposure_scoutFindingId": "678118805379:us-east-1:lambda:function-url:report-export"
+          },
+          "properties": {
+            "severity": "info",
+            "baseSeverity": "low",
+            "accountId": "678118805379",
+            "accountName": "prod",
+            "region": "us-east-1",
+            "hosts": [
+              "ec63fa46d6d344f3aec44e69b3161d25.lambda-url.us-east-1.on.aws"
+            ],
+            "owner": {
+              "account_id": "678118805379",
+              "account_name": "prod",
+              "app": "reports",
+              "owner": "finance"
+            },
+            "dnsRecords": [],
+            "confirmationStatus": "unreachable",
+            "tags": {
+              "exposure-scout": [
+                "info",
+                "lambda"
+              ]
+            }
+          }
+        }
+      ],
+      "properties": {
+        "summary": {
+          "total_findings": 24,
+          "by_severity": {
+            "critical": 3,
+            "high": 7,
+            "medium": 10,
+            "low": 2,
+            "info": 2
+          },
+          "by_service": {
+            "apigateway": 2,
+            "cloudfront": 1,
+            "ec2": 6,
+            "eks": 2,
+            "elb": 3,
+            "lambda": 2,
+            "opensearch": 1,
+            "rds": 2,
+            "route53": 3,
+            "s3": 2
+          },
+          "by_account": {
+            "123456789012": {
+              "account_name": "master",
+              "total": 0,
+              "critical": 0,
+              "high": 0,
+              "medium": 0,
+              "low": 0,
+              "info": 0
+            },
+            "678118805379": {
+              "account_name": "prod",
+              "total": 16,
+              "critical": 2,
+              "high": 5,
+              "medium": 6,
+              "low": 1,
+              "info": 2
+            },
+            "955028756169": {
+              "account_name": "dev",
+              "total": 8,
+              "critical": 1,
+              "high": 2,
+              "medium": 4,
+              "low": 1,
+              "info": 0
+            }
+          },
+          "by_confirmation": {
+            "confirmed-reachable": 12,
+            "filtered": 4,
+            "skipped": 3,
+            "unreachable": 2,
+            "unresolved": 3
+          },
+          "errors": 0,
+          "dns_records_examined": 6
+        },
+        "mockedExampleData": true,
+        "note": "MOCKED EXAMPLE DATA - generated by examples/generate_demo.py against a moto-simulated AWS Organization. Account IDs, resources, DNS names and confirmation results are fictitious; confirmation used a fake network and sent no traffic."
+      }
+    }
+  ]
+}

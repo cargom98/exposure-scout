@@ -1,0 +1,122 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  exposure-scout read-only audit role (ExposureAuditRole). Trusts IAM Identity Center
+  permission-set roles in the hub account, limited by principal ARN pattern and
+  the AWS Organization ID. Deploy with a service-managed StackSet from the hub
+  (delegated administrator) and separately in the management account.
+
+Parameters:
+  HubAccountId:
+    Type: String
+    Description: Account ID of the hub (delegated administrator) account whose Identity Center roles may assume this role.
+    AllowedPattern: "^[0-9]{12}$"
+  OrgId:
+    Type: String
+    Description: AWS Organizations ID (o-xxxxxxxxxx). Only principals in this organization can assume the role.
+    AllowedPattern: "^o-[a-z0-9]{10,32}$"
+  TrustedPrincipalArnPatterns:
+    Type: CommaDelimitedList
+    Default: ""
+    Description: >-
+      Comma-separated aws:PrincipalArn patterns allowed to assume the role. Leave empty to use
+      arn:aws:iam::<HubAccountId>:role/aws-reserved/sso.amazonaws.com/*AWSReservedSSO_ExposureScanner_*
+  ExternalId:
+    Type: String
+    Default: ""
+    NoEcho: true
+    Description: Optional external ID required on sts:AssumeRole.
+  RoleName:
+    Type: String
+    Default: ExposureAuditRole
+    Description: Name of the audit role.
+
+Conditions:
+  HasExternalId: !Not [!Equals [!Ref ExternalId, ""]]
+  UseDefaultPatterns: !Equals [!Join ["", !Ref TrustedPrincipalArnPatterns], ""]
+
+Resources:
+  ExposureAuditRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Ref RoleName
+      Description: Read-only role used by exposure-scout to inventory internet-facing endpoints.
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: !If
+          - HasExternalId
+          - - Sid: IdentityCenterHubPrincipals
+              Effect: Allow
+              Principal:
+                AWS: !Sub "arn:${AWS::Partition}:iam::${HubAccountId}:root"
+              Action: "sts:AssumeRole"
+              Condition:
+                ArnLike:
+                  aws:PrincipalArn: !If
+                    - UseDefaultPatterns
+                    - - !Sub "arn:${AWS::Partition}:iam::${HubAccountId}:role/aws-reserved/sso.amazonaws.com/*AWSReservedSSO_ExposureScanner_*"
+                    - !Ref TrustedPrincipalArnPatterns
+                StringEquals:
+                  aws:PrincipalOrgID: !Ref OrgId
+                  sts:ExternalId: !Ref ExternalId
+          - - Sid: IdentityCenterHubPrincipals
+              Effect: Allow
+              Principal:
+                AWS: !Sub "arn:${AWS::Partition}:iam::${HubAccountId}:root"
+              Action: "sts:AssumeRole"
+              Condition:
+                ArnLike:
+                  aws:PrincipalArn: !If
+                    - UseDefaultPatterns
+                    - - !Sub "arn:${AWS::Partition}:iam::${HubAccountId}:role/aws-reserved/sso.amazonaws.com/*AWSReservedSSO_ExposureScanner_*"
+                    - !Ref TrustedPrincipalArnPatterns
+                StringEquals:
+                  aws:PrincipalOrgID: !Ref OrgId
+      Policies:
+        - PolicyName: exposure-scout-read-only
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: Discovery
+                Effect: Allow
+                Action:
+                  - ec2:DescribeRegions
+                  - sts:GetCallerIdentity
+                  - elasticloadbalancing:DescribeLoadBalancers
+                  - elasticloadbalancing:DescribeListeners
+                  - elasticloadbalancing:DescribeTags
+                  - ec2:DescribeInstances
+                  - ec2:DescribeAddresses
+                  - ec2:DescribeSecurityGroups
+                  - apigateway:GET
+                  - cloudfront:ListDistributions
+                  - cloudfront:ListTagsForResource
+                  - lambda:ListFunctions
+                  - lambda:ListFunctionUrlConfigs
+                  - lambda:GetFunctionUrlConfig
+                  - lambda:ListTags
+                  - rds:DescribeDBInstances
+                  - rds:DescribeDBClusters
+                  - rds:ListTagsForResource
+                  - eks:ListClusters
+                  - eks:DescribeCluster
+                  - es:ListDomainNames
+                  - es:DescribeDomains
+                  - es:ListTags
+                  - s3:ListAllMyBuckets
+                  - s3:GetBucketLocation
+                  - s3:GetBucketPolicyStatus
+                  - s3:GetBucketAcl
+                  - s3:GetBucketPublicAccessBlock
+                  - s3:GetAccountPublicAccessBlock
+                  - s3:GetBucketWebsite
+                  - s3:GetBucketTagging
+                  - route53:ListHostedZones
+                  - route53:ListResourceRecordSets
+                  - elasticbeanstalk:DescribeEnvironments
+                Resource: "*"
+
+Outputs:
+  RoleArn:
+    Description: ARN of the audit role.
+    Value: !GetAtt ExposureAuditRole.Arn

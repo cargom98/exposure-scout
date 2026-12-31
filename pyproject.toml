@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "exposure-scout"
+version = "0.1.0"
+description = "Inventory internet-facing endpoints across AWS accounts, attribute ownership, and optionally confirm reachability."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Carlos Gomez" }]
+keywords = ["aws", "security", "attack-surface", "exposure", "audit"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+]
+dependencies = [
+  "boto3>=1.34",
+  "cryptography>=41",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "moto[organizations,ec2,elbv2,elb,apigateway,cloudfront,lambda,rds,eks,s3,route53,sts,iam,elasticbeanstalk,opensearch]>=5", "ruff>=0.6", "mypy>=1.8"]
+
+[project.scripts]
+exposure-scout = "exposure_scout.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/cargom98/exposure-scout"
+Repository = "https://github.com/cargom98/exposure-scout"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/exposure_scout"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
