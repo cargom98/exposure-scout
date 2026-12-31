@@ -1,0 +1,1880 @@
+{
+  "metadata": {
+    "tool": "exposure-scout",
+    "tool_version": "0.1.0",
+    "started_at": "2026-12-31T19:19:06+00:00",
+    "finished_at": "2026-12-31T19:19:12+00:00",
+    "confirmation_enabled": true,
+    "mocked_example_data": true,
+    "accounts": [
+      {
+        "account_id": "123456789012",
+        "account_name": "master"
+      },
+      {
+        "account_id": "678118805379",
+        "account_name": "prod"
+      },
+      {
+        "account_id": "955028756169",
+        "account_name": "dev"
+      }
+    ],
+    "regions": {
+      "123456789012": [
+        "us-east-1",
+        "eu-west-1"
+      ],
+      "678118805379": [
+        "us-east-1",
+        "eu-west-1"
+      ],
+      "955028756169": [
+        "us-east-1",
+        "eu-west-1"
+      ]
+    },
+    "notes": []
+  },
+  "summary": {
+    "total_findings": 24,
+    "by_severity": {
+      "critical": 3,
+      "high": 7,
+      "medium": 10,
+      "low": 2,
+      "info": 2
+    },
+    "by_service": {
+      "apigateway": 2,
+      "cloudfront": 1,
+      "ec2": 6,
+      "eks": 2,
+      "elb": 3,
+      "lambda": 2,
+      "opensearch": 1,
+      "rds": 2,
+      "route53": 3,
+      "s3": 2
+    },
+    "by_account": {
+      "123456789012": {
+        "account_name": "master",
+        "total": 0,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0
+      },
+      "678118805379": {
+        "account_name": "prod",
+        "total": 16,
+        "critical": 2,
+        "high": 5,
+        "medium": 6,
+        "low": 1,
+        "info": 2
+      },
+      "955028756169": {
+        "account_name": "dev",
+        "total": 8,
+        "critical": 1,
+        "high": 2,
+        "medium": 4,
+        "low": 1,
+        "info": 0
+      }
+    },
+    "by_confirmation": {
+      "confirmed-reachable": 12,
+      "filtered": 4,
+      "skipped": 3,
+      "unreachable": 2,
+      "unresolved": 3
+    },
+    "errors": 0,
+    "dns_records_examined": 6
+  },
+  "findings": [
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "region": "us-east-1",
+      "service": "ec2",
+      "resource_type": "security-group",
+      "resource_id": "sg-49d7495a9265326c3",
+      "arn": "arn:aws:ec2:us-east-1:678118805379:security-group/sg-49d7495a9265326c3",
+      "targets": [],
+      "exposure": "security group allows inbound traffic from 0.0.0.0/0 or ::/0",
+      "tags": {},
+      "owner": {
+        "account_id": "678118805379",
+        "account_name": "prod"
+      },
+      "details": {
+        "group_name": "legacy-bastion",
+        "vpc_id": "vpc-95f886b1c5fea28f6",
+        "rules_open_to_world": [
+          {
+            "group_id": "sg-49d7495a9265326c3",
+            "protocol": "tcp",
+            "from_port": 22,
+            "to_port": 22,
+            "cidrs": [
+              "0.0.0.0/0"
+            ]
+          }
+        ],
+        "ports": [
+          22
+        ],
+        "all_traffic": false,
+        "attached_instances": [
+          "i-a6b7672b485a0c614"
+        ]
+      },
+      "dns_records": [],
+      "base_severity": "critical",
+      "severity": "critical",
+      "severity_reason": "world-open rule on all traffic or a sensitive port",
+      "confirmation_status": "skipped",
+      "confirmation": [
+        {
+          "note": "no host or IP to probe (configuration-only finding)"
+        }
+      ],
+      "finding_id": "678118805379:us-east-1:ec2:security-group:sg-49d7495a9265326c3"
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "region": "us-east-1",
+      "service": "lambda",
+      "resource_type": "function-url",
+      "resource_id": "webhook-receiver",
+      "arn": "arn:aws:lambda:us-east-1:678118805379:function:webhook-receiver",
+      "targets": [
+        {
+          "host": "a78511ab28a742fbacfbcdf63a1936e6.lambda-url.us-east-1.on.aws",
+          "ports": [
+            443
+          ],
+          "tls_ports": [
+            443
+          ],
+          "http_ports": []
+        }
+      ],
+      "exposure": "Lambda function URL with AuthType NONE (no authentication)",
+      "tags": {
+        "app": "webhooks",
+        "owner": "integrations"
+      },
+      "owner": {
+        "account_id": "678118805379",
+        "account_name": "prod",
+        "app": "webhooks",
+        "owner": "integrations"
+      },
+      "details": {
+        "function_url": "https://a78511ab28a742fbacfbcdf63a1936e6.lambda-url.us-east-1.on.aws",
+        "auth_type": "NONE",
+        "invoke_mode": "Buffered",
+        "cors": null
+      },
+      "dns_records": [],
+      "base_severity": "critical",
+      "severity": "critical",
+      "severity_reason": "function URL requires no authentication; confirmed reachable from the scanner",
+      "confirmation_status": "confirmed-reachable",
+      "confirmation": [
+        {
+          "host": "a78511ab28a742fbacfbcdf63a1936e6.lambda-url.us-east-1.on.aws",
+          "addresses": [
+            "203.0.113.118"
+          ],
+          "ports": [
+            {
+              "port": 443,
+              "address": "203.0.113.118",
+              "tcp": "open",
+              "tls": {
+                "tls_version": "TLSv1.3",
+                "subject": "CN=a78511ab28a742fbacfbcdf63a1936e6.lambda-url.us-east-1.on.aws",
+                "issuer": "CN=Example CA",
+                "sans": [
+                  "a78511ab28a742fbacfbcdf63a1936e6.lambda-url.us-east-1.on.aws"
+                ],
+                "not_after": "2027-06-30T00:00:00+00:00",
+                "expired": false
+              },
+              "http": {
+                "method": "HEAD",
+                "status": 200,
+                "server": "example",
+                "location": null
+              }
+            }
+          ],
+          "status": "confirmed-reachable"
+        }
+      ],
+      "finding_id": "678118805379:us-east-1:lambda:function-url:webhook-receiver"
+    },
+    {
+      "account_id": "955028756169",
+      "account_name": "dev",
+      "region": "eu-west-1",
+      "service": "ec2",
+      "resource_type": "security-group",
+      "resource_id": "sg-317cdf8e866903306",
+      "arn": "arn:aws:ec2:eu-west-1:955028756169:security-group/sg-317cdf8e866903306",
+      "targets": [],
+      "exposure": "security group allows inbound traffic from 0.0.0.0/0 or ::/0",
+      "tags": {},
+      "owner": {
+        "account_id": "955028756169",
+        "account_name": "dev"
+      },
+      "details": {
+        "group_name": "dev-db",
+        "vpc_id": "vpc-b7af87336b55d3ac3",
+        "rules_open_to_world": [
+          {
+            "group_id": "sg-317cdf8e866903306",
+            "protocol": "tcp",
+            "from_port": 5432,
+            "to_port": 5432,
+            "cidrs": [
+              "0.0.0.0/0"
+            ]
+          }
+        ],
+        "ports": [
+          5432
+        ],
+        "all_traffic": false,
+        "attached_instances": [
+          "i-8353e4b823d1b8187"
+        ]
+      },
+      "dns_records": [],
+      "base_severity": "critical",
+      "severity": "critical",
+      "severity_reason": "world-open rule on all traffic or a sensitive port",
+      "confirmation_status": "skipped",
+      "confirmation": [
+        {
+          "note": "no host or IP to probe (configuration-only finding)"
+        }
+      ],
+      "finding_id": "955028756169:eu-west-1:ec2:security-group:sg-317cdf8e866903306"
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "region": "us-east-1",
+      "service": "eks",
+      "resource_type": "cluster",
+      "resource_id": "prod-cluster",
+      "arn": "arn:aws:eks:us-east-1:678118805379:cluster/prod-cluster",
+      "targets": [
+        {
+          "host": "twduvhxj1m4xckc6e0cv.qsd.us-east-1.eks.amazonaws.com",
+          "ports": [
+            443
+          ],
+          "tls_ports": [
+            443
+          ],
+          "http_ports": []
+        }
+      ],
+      "exposure": "EKS public API endpoint open to 0.0.0.0/0",
+      "tags": {
+        "app": "platform",
+        "team": "platform"
+      },
+      "owner": {
+        "account_id": "678118805379",
+        "account_name": "prod",
+        "app": "platform",
+        "team": "platform"
+      },
+      "details": {
+        "endpoint": "https://tWDuVHxJ1M4xCKc6e0CV.qsd.us-east-1.eks.amazonaws.com/",
+        "endpoint_public_access": true,
+        "endpoint_private_access": null,
+        "public_access_cidrs": [],
+        "open_to_world": true,
+        "version": "1.19",
+        "status": "ACTIVE"
+      },
+      "dns_records": [],
+      "base_severity": "high",
+      "severity": "high",
+      "severity_reason": "public Kubernetes API open to the internet; confirmed reachable from the scanner",
+      "confirmation_status": "confirmed-reachable",
+      "confirmation": [
+        {
+          "host": "twduvhxj1m4xckc6e0cv.qsd.us-east-1.eks.amazonaws.com",
+          "addresses": [
+            "203.0.113.142"
+          ],
+          "ports": [
+            {
+              "port": 443,
+              "address": "203.0.113.142",
+              "tcp": "open",
+              "tls": {
+                "tls_version": "TLSv1.3",
+                "subject": "CN=twduvhxj1m4xckc6e0cv.qsd.us-east-1.eks.amazonaws.com",
+                "issuer": "CN=Example CA",
+                "sans": [
+                  "twduvhxj1m4xckc6e0cv.qsd.us-east-1.eks.amazonaws.com"
+                ],
+                "not_after": "2027-06-30T00:00:00+00:00",
+                "expired": false
+              },
+              "http": {
+                "method": "HEAD",
+                "status": 200,
+                "server": "example",
+                "location": null
+              }
+            }
+          ],
+          "status": "confirmed-reachable"
+        }
+      ],
+      "finding_id": "678118805379:us-east-1:eks:cluster:prod-cluster"
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "region": "global",
+      "service": "route53",
+      "resource_type": "dangling-dns",
+      "resource_id": "assets-old.example.com/CNAME",
+      "arn": "",
+      "targets": [
+        {
+          "host": "assets-old.example.com",
+          "ports": [
+            80,
+            443
+          ],
+          "tls_ports": [
+            443
+          ],
+          "http_ports": [
+            80
+          ]
+        }
+      ],
+      "exposure": "DNS record points at s3-website target example-retired-assets.s3-website-us-east-1.amazonaws.com that was not found in the scanned accounts (possible subdomain takeover if the target can be re-registered)",
+      "tags": {},
+      "owner": {
+        "account_id": "678118805379",
+        "account_name": "prod"
+      },
+      "details": {
+        "zone": "example.com",
+        "zone_id": "DDORHZENNT5QGQASKZQIIE",
+        "record_type": "CNAME",
+        "alias": false,
+        "target": "example-retired-assets.s3-website-us-east-1.amazonaws.com",
+        "target_kind": "s3-website",
+        "verified": true
+      },
+      "dns_records": [
+        "assets-old.example.com (CNAME)"
+      ],
+      "base_severity": "high",
+      "severity": "high",
+      "severity_reason": "dangling DNS record (possible subdomain takeover)",
+      "confirmation_status": "unresolved",
+      "confirmation": [
+        {
+          "host": "assets-old.example.com",
+          "addresses": [],
+          "ports": [],
+          "status": "unresolved"
+        }
+      ],
+      "finding_id": "678118805379:global:route53:dangling-dns:assets-old.example.com/CNAME"
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "region": "global",
+      "service": "route53",
+      "resource_type": "dangling-dns",
+      "resource_id": "legacy-cdn.example.com/CNAME",
+      "arn": "",
+      "targets": [
+        {
+          "host": "legacy-cdn.example.com",
+          "ports": [
+            80,
+            443
+          ],
+          "tls_ports": [
+            443
+          ],
+          "http_ports": [
+            80
+          ]
+        }
+      ],
+      "exposure": "DNS record points at cloudfront target d111111abcdef8.cloudfront.net that was not found in the scanned accounts (possible subdomain takeover if the target can be re-registered)",
+      "tags": {},
+      "owner": {
+        "account_id": "678118805379",
+        "account_name": "prod"
+      },
+      "details": {
+        "zone": "example.com",
+        "zone_id": "DDORHZENNT5QGQASKZQIIE",
+        "record_type": "CNAME",
+        "alias": false,
+        "target": "d111111abcdef8.cloudfront.net",
+        "target_kind": "cloudfront",
+        "verified": true
+      },
+      "dns_records": [
+        "legacy-cdn.example.com (CNAME)"
+      ],
+      "base_severity": "high",
+      "severity": "high",
+      "severity_reason": "dangling DNS record (possible subdomain takeover)",
+      "confirmation_status": "unresolved",
+      "confirmation": [
+        {
+          "host": "legacy-cdn.example.com",
+          "addresses": [],
+          "ports": [],
+          "status": "unresolved"
+        }
+      ],
+      "finding_id": "678118805379:global:route53:dangling-dns:legacy-cdn.example.com/CNAME"
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "region": "global",
+      "service": "route53",
+      "resource_type": "dangling-dns",
+      "resource_id": "old-portal.example.com/CNAME",
+      "arn": "",
+      "targets": [
+        {
+          "host": "old-portal.example.com",
+          "ports": [
+            80,
+            443
+          ],
+          "tls_ports": [
+            443
+          ],
+          "http_ports": [
+            80
+          ]
+        }
+      ],
+      "exposure": "DNS record points at elb target portal-lb-1234567890.us-east-1.elb.amazonaws.com that was not found in the scanned accounts (possible subdomain takeover if the target can be re-registered)",
+      "tags": {},
+      "owner": {
+        "account_id": "678118805379",
+        "account_name": "prod"
+      },
+      "details": {
+        "zone": "example.com",
+        "zone_id": "DDORHZENNT5QGQASKZQIIE",
+        "record_type": "CNAME",
+        "alias": false,
+        "target": "portal-lb-1234567890.us-east-1.elb.amazonaws.com",
+        "target_kind": "elb",
+        "verified": true
+      },
+      "dns_records": [
+        "old-portal.example.com (CNAME)"
+      ],
+      "base_severity": "high",
+      "severity": "high",
+      "severity_reason": "dangling DNS record (possible subdomain takeover)",
+      "confirmation_status": "unresolved",
+      "confirmation": [
+        {
+          "host": "old-portal.example.com",
+          "addresses": [],
+          "ports": [],
+          "status": "unresolved"
+        }
+      ],
+      "finding_id": "678118805379:global:route53:dangling-dns:old-portal.example.com/CNAME"
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "region": "us-east-1",
+      "service": "s3",
+      "resource_type": "bucket",
+      "resource_id": "example-prod-assets",
+      "arn": "arn:aws:s3:::example-prod-assets",
+      "targets": [
+        {
+          "host": "example-prod-assets.s3.us-east-1.amazonaws.com",
+          "ports": [
+            443
+          ],
+          "tls_ports": [
+            443
+          ],
+          "http_ports": []
+        }
+      ],
+      "exposure": "public S3 bucket: bucket policy grants public access",
+      "tags": {
+        "app": "shop",
+        "team": "commerce"
+      },
+      "owner": {
+        "account_id": "678118805379",
+        "account_name": "prod",
+        "app": "shop",
+        "team": "commerce"
+      },
+      "details": {
+        "policy_is_public": true,
+        "acl_is_public": false,
+        "acl_public_grants": [],
+        "bucket_public_access_block": {
+          "BlockPublicAcls": false,
+          "IgnorePublicAcls": false,
+          "BlockPublicPolicy": false,
+          "RestrictPublicBuckets": false
+        },
+        "account_public_access_block": {
+          "BlockPublicAcls": false,
+          "IgnorePublicAcls": false,
+          "BlockPublicPolicy": false,
+          "RestrictPublicBuckets": false
+        },
+        "effective_public_access_block": {
+          "BlockPublicAcls": false,
+          "IgnorePublicAcls": false,
+          "BlockPublicPolicy": false,
+          "RestrictPublicBuckets": false
+        },
+        "website_hosting": false,
+        "bucket_region": "us-east-1"
+      },
+      "dns_records": [],
+      "base_severity": "high",
+      "severity": "high",
+      "severity_reason": "bucket is publicly accessible; confirmed reachable from the scanner",
+      "confirmation_status": "confirmed-reachable",
+      "confirmation": [
+        {
+          "host": "example-prod-assets.s3.us-east-1.amazonaws.com",
+          "addresses": [
+            "203.0.113.190"
+          ],
+          "ports": [
+            {
+              "port": 443,
+              "address": "203.0.113.190",
+              "tcp": "open",
+              "tls": {
+                "tls_version": "TLSv1.3",
+                "subject": "CN=example-prod-assets.s3.us-east-1.amazonaws.com",
+                "issuer": "CN=Example CA",
+                "sans": [
+                  "example-prod-assets.s3.us-east-1.amazonaws.com"
+                ],
+                "not_after": "2027-06-30T00:00:00+00:00",
+                "expired": false
+              },
+              "http": {
+                "method": "HEAD",
+                "status": 200,
+                "server": "example",
+                "location": null
+              }
+            }
+          ],
+          "status": "confirmed-reachable"
+        }
+      ],
+      "finding_id": "678118805379:us-east-1:s3:bucket:example-prod-assets"
+    },
+    {
+      "account_id": "955028756169",
+      "account_name": "dev",
+      "region": "eu-west-1",
+      "service": "opensearch",
+      "resource_type": "domain",
+      "resource_id": "dev-search",
+      "arn": "arn:aws:es:eu-west-1:955028756169:domain/dev-search",
+      "targets": [
+        {
+          "host": "dev-search.eu-west-1.es.amazonaws.com",
+          "ports": [
+            443
+          ],
+          "tls_ports": [
+            443
+          ],
+          "http_ports": []
+        }
+      ],
+      "exposure": "OpenSearch domain is not in a VPC (public endpoint)",
+      "tags": {},
+      "owner": {
+        "account_id": "955028756169",
+        "account_name": "dev"
+      },
+      "details": {
+        "endpoints": {
+          "default": "dev-search.eu-west-1.es.amazonaws.com"
+        },
+        "engine_version": "OpenSearch_2.5",
+        "enforce_https": false
+      },
+      "dns_records": [],
+      "base_severity": "high",
+      "severity": "high",
+      "severity_reason": "domain endpoint is public (not in a VPC); confirmed reachable from the scanner",
+      "confirmation_status": "confirmed-reachable",
+      "confirmation": [
+        {
+          "host": "dev-search.eu-west-1.es.amazonaws.com",
+          "addresses": [
+            "203.0.113.108"
+          ],
+          "ports": [
+            {
+              "port": 443,
+              "address": "203.0.113.108",
+              "tcp": "open",
+              "tls": {
+                "tls_version": "TLSv1.3",
+                "subject": "CN=dev-search.eu-west-1.es.amazonaws.com",
+                "issuer": "CN=Example CA",
+                "sans": [
+                  "dev-search.eu-west-1.es.amazonaws.com"
+                ],
+                "not_after": "2027-06-30T00:00:00+00:00",
+                "expired": false
+              },
+              "http": {
+                "method": "HEAD",
+                "status": 200,
+                "server": "example",
+                "location": null
+              }
+            }
+          ],
+          "status": "confirmed-reachable"
+        }
+      ],
+      "finding_id": "955028756169:eu-west-1:opensearch:domain:dev-search"
+    },
+    {
+      "account_id": "955028756169",
+      "account_name": "dev",
+      "region": "eu-west-1",
+      "service": "s3",
+      "resource_type": "bucket",
+      "resource_id": "example-dev-public-acl",
+      "arn": "arn:aws:s3:::example-dev-public-acl",
+      "targets": [
+        {
+          "host": "example-dev-public-acl.s3.eu-west-1.amazonaws.com",
+          "ports": [
+            443
+          ],
+          "tls_ports": [
+            443
+          ],
+          "http_ports": []
+        }
+      ],
+      "exposure": "public S3 bucket: bucket ACL grants public access",
+      "tags": {},
+      "owner": {
+        "account_id": "955028756169",
+        "account_name": "dev"
+      },
+      "details": {
+        "policy_is_public": false,
+        "acl_is_public": true,
+        "acl_public_grants": [
+          "AllUsers:READ"
+        ],
+        "bucket_public_access_block": {
+          "BlockPublicAcls": false,
+          "IgnorePublicAcls": false,
+          "BlockPublicPolicy": false,
+          "RestrictPublicBuckets": false
+        },
+        "account_public_access_block": {
+          "BlockPublicAcls": false,
+          "IgnorePublicAcls": false,
+          "BlockPublicPolicy": false,
+          "RestrictPublicBuckets": false
+        },
+        "effective_public_access_block": {
+          "BlockPublicAcls": false,
+          "IgnorePublicAcls": false,
+          "BlockPublicPolicy": false,
+          "RestrictPublicBuckets": false
+        },
+        "website_hosting": false,
+        "bucket_region": "eu-west-1"
+      },
+      "dns_records": [],
+      "base_severity": "high",
+      "severity": "high",
+      "severity_reason": "bucket is publicly accessible; confirmed reachable from the scanner",
+      "confirmation_status": "confirmed-reachable",
+      "confirmation": [
+        {
+          "host": "example-dev-public-acl.s3.eu-west-1.amazonaws.com",
+          "addresses": [
+            "203.0.113.209"
+          ],
+          "ports": [
+            {
+              "port": 443,
+              "address": "203.0.113.209",
+              "tcp": "open",
+              "tls": {
+                "tls_version": "TLSv1.3",
+                "subject": "CN=example-dev-public-acl.s3.eu-west-1.amazonaws.com",
+                "issuer": "CN=Example CA",
+                "sans": [
+                  "example-dev-public-acl.s3.eu-west-1.amazonaws.com"
+                ],
+                "not_after": "2027-06-30T00:00:00+00:00",
+                "expired": false
+              },
+              "http": {
+                "method": "HEAD",
+                "status": 200,
+                "server": "example",
+                "location": null
+              }
+            }
+          ],
+          "status": "confirmed-reachable"
+        }
+      ],
+      "finding_id": "955028756169:eu-west-1:s3:bucket:example-dev-public-acl"
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "region": "us-east-1",
+      "service": "apigateway",
+      "resource_type": "rest-api",
+      "resource_id": "3bjd1pxjrv",
+      "arn": "arn:aws:apigateway:us-east-1::/restapis/3bjd1pxjrv",
+      "targets": [
+        {
+          "host": "3bjd1pxjrv.execute-api.us-east-1.amazonaws.com",
+          "ports": [
+            443
+          ],
+          "tls_ports": [
+            443
+          ],
+          "http_ports": []
+        }
+      ],
+      "exposure": "public REST API endpoint",
+      "tags": {
+        "app": "orders",
+        "team": "commerce"
+      },
+      "owner": {
+        "account_id": "678118805379",
+        "account_name": "prod",
+        "app": "orders",
+        "team": "commerce"
+      },
+      "details": {
+        "name": "orders-api",
+        "endpoint_types": [
+          "REGIONAL"
+        ],
+        "disable_execute_api_endpoint": false,
+        "api_key_source": "HEADER"
+      },
+      "dns_records": [],
+      "base_severity": "medium",
+      "severity": "medium",
+      "severity_reason": "public API endpoint (authorization not evaluated); confirmed reachable from the scanner",
+      "confirmation_status": "confirmed-reachable",
+      "confirmation": [
+        {
+          "host": "3bjd1pxjrv.execute-api.us-east-1.amazonaws.com",
+          "addresses": [
+            "203.0.113.178"
+          ],
+          "ports": [
+            {
+              "port": 443,
+              "address": "203.0.113.178",
+              "tcp": "open",
+              "tls": {
+                "tls_version": "TLSv1.3",
+                "subject": "CN=3bjd1pxjrv.execute-api.us-east-1.amazonaws.com",
+                "issuer": "CN=Example CA",
+                "sans": [
+                  "3bjd1pxjrv.execute-api.us-east-1.amazonaws.com"
+                ],
+                "not_after": "2027-06-30T00:00:00+00:00",
+                "expired": false
+              },
+              "http": {
+                "method": "HEAD",
+                "status": 200,
+                "server": "example",
+                "location": null
+              }
+            }
+          ],
+          "status": "confirmed-reachable"
+        }
+      ],
+      "finding_id": "678118805379:us-east-1:apigateway:rest-api:3bjd1pxjrv"
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "region": "us-east-1",
+      "service": "apigateway",
+      "resource_type": "websocket-api",
+      "resource_id": "nkkucrdu",
+      "arn": "arn:aws:apigateway:us-east-1::/apis/nkkucrdu",
+      "targets": [
+        {
+          "host": "nkkucrdu.execute-api.us-east-1.amazonaws.com",
+          "ports": [
+            443
+          ],
+          "tls_ports": [
+            443
+          ],
+          "http_ports": []
+        }
+      ],
+      "exposure": "public WEBSOCKET API endpoint",
+      "tags": {
+        "app": "events",
+        "team": "platform"
+      },
+      "owner": {
+        "account_id": "678118805379",
+        "account_name": "prod",
+        "app": "events",
+        "team": "platform"
+      },
+      "details": {
+        "name": "events-ws",
+        "protocol": "WEBSOCKET",
+        "disable_execute_api_endpoint": false
+      },
+      "dns_records": [],
+      "base_severity": "medium",
+      "severity": "medium",
+      "severity_reason": "public API endpoint (authorization not evaluated); confirmed reachable from the scanner",
+      "confirmation_status": "confirmed-reachable",
+      "confirmation": [
+        {
+          "host": "nkkucrdu.execute-api.us-east-1.amazonaws.com",
+          "addresses": [
+            "203.0.113.75"
+          ],
+          "ports": [
+            {
+              "port": 443,
+              "address": "203.0.113.75",
+              "tcp": "open",
+              "tls": {
+                "tls_version": "TLSv1.3",
+                "subject": "CN=nkkucrdu.execute-api.us-east-1.amazonaws.com",
+                "issuer": "CN=Example CA",
+                "sans": [
+                  "nkkucrdu.execute-api.us-east-1.amazonaws.com"
+                ],
+                "not_after": "2027-06-30T00:00:00+00:00",
+                "expired": false
+              },
+              "http": {
+                "method": "HEAD",
+                "status": 200,
+                "server": "example",
+                "location": null
+              }
+            }
+          ],
+          "status": "confirmed-reachable"
+        }
+      ],
+      "finding_id": "678118805379:us-east-1:apigateway:websocket-api:nkkucrdu"
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "region": "us-east-1",
+      "service": "ec2",
+      "resource_type": "instance",
+      "resource_id": "i-a6b7672b485a0c614",
+      "arn": "arn:aws:ec2:us-east-1:678118805379:instance/i-a6b7672b485a0c614",
+      "targets": [
+        {
+          "host": "54.214.163.188",
+          "ports": [
+            22
+          ],
+          "tls_ports": [],
+          "http_ports": []
+        }
+      ],
+      "exposure": "EC2 instance with a public IP address",
+      "tags": {
+        "Name": "legacy-bastion",
+        "app": "bastion",
+        "owner": "infra",
+        "environment": "prod"
+      },
+      "owner": {
+        "account_id": "678118805379",
+        "account_name": "prod",
+        "app": "bastion",
+        "owner": "infra",
+        "environment": "prod"
+      },
+      "details": {
+        "name": "legacy-bastion",
+        "public_ips": [
+          "54.214.163.188"
+        ],
+        "ipv6_addresses": [],
+        "public_dns": "ec2-54-214-163-188.compute-1.amazonaws.com",
+        "state": "running",
+        "security_groups": [
+          "sg-49d7495a9265326c3"
+        ],
+        "security_group_rules_open_to_world": [
+          {
+            "group_id": "sg-49d7495a9265326c3",
+            "protocol": "tcp",
+            "from_port": 22,
+            "to_port": 22,
+            "cidrs": [
+              "0.0.0.0/0"
+            ]
+          }
+        ],
+        "open_to_world": true
+      },
+      "dns_records": [],
+      "base_severity": "high",
+      "severity": "medium",
+      "severity_reason": "public IP and world-open rule on all traffic or a sensitive port; lowered 1 level(s) because confirmation was filtered",
+      "confirmation_status": "filtered",
+      "confirmation": [
+        {
+          "host": "54.214.163.188",
+          "addresses": [
+            "203.0.113.119"
+          ],
+          "ports": [
+            {
+              "port": 22,
+              "address": "203.0.113.119",
+              "tcp": "timeout",
+              "detail": "timed out"
+            }
+          ],
+          "status": "filtered"
+        }
+      ],
+      "finding_id": "678118805379:us-east-1:ec2:instance:i-a6b7672b485a0c614"
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "region": "us-east-1",
+      "service": "ec2",
+      "resource_type": "security-group",
+      "resource_id": "sg-8de9af779685b9686",
+      "arn": "arn:aws:ec2:us-east-1:678118805379:security-group/sg-8de9af779685b9686",
+      "targets": [],
+      "exposure": "security group allows inbound traffic from 0.0.0.0/0 or ::/0",
+      "tags": {},
+      "owner": {
+        "account_id": "678118805379",
+        "account_name": "prod"
+      },
+      "details": {
+        "group_name": "web-tier",
+        "vpc_id": "vpc-95f886b1c5fea28f6",
+        "rules_open_to_world": [
+          {
+            "group_id": "sg-8de9af779685b9686",
+            "protocol": "tcp",
+            "from_port": 443,
+            "to_port": 443,
+            "cidrs": [
+              "0.0.0.0/0"
+            ]
+          },
+          {
+            "group_id": "sg-8de9af779685b9686",
+            "protocol": "tcp",
+            "from_port": 80,
+            "to_port": 80,
+            "cidrs": [
+              "0.0.0.0/0"
+            ]
+          }
+        ],
+        "ports": [
+          80,
+          443
+        ],
+        "all_traffic": false,
+        "attached_instances": []
+      },
+      "dns_records": [],
+      "base_severity": "medium",
+      "severity": "medium",
+      "severity_reason": "world-open rule on non-sensitive ports",
+      "confirmation_status": "skipped",
+      "confirmation": [
+        {
+          "note": "no host or IP to probe (configuration-only finding)"
+        }
+      ],
+      "finding_id": "678118805379:us-east-1:ec2:security-group:sg-8de9af779685b9686"
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "region": "us-east-1",
+      "service": "elb",
+      "resource_type": "application-load-balancer",
+      "resource_id": "shop-alb",
+      "arn": "arn:aws:elasticloadbalancing:us-east-1:678118805379:loadbalancer/app/shop-alb/52b3d4a7d58c5f1e",
+      "targets": [
+        {
+          "host": "shop-alb-1.us-east-1.elb.amazonaws.com",
+          "ports": [
+            80
+          ],
+          "tls_ports": [],
+          "http_ports": [
+            80
+          ]
+        }
+      ],
+      "exposure": "internet-facing load balancer",
+      "tags": {
+        "app": "shop",
+        "team": "commerce",
+        "environment": "prod"
+      },
+      "owner": {
+        "account_id": "678118805379",
+        "account_name": "prod",
+        "app": "shop",
+        "team": "commerce",
+        "environment": "prod"
+      },
+      "details": {
+        "dns_name": "shop-alb-1.us-east-1.elb.amazonaws.com",
+        "scheme": "internet-facing",
+        "type": "application",
+        "listeners": [
+          {
+            "port": 80,
+            "protocol": "HTTP"
+          }
+        ],
+        "security_groups": [
+          "sg-8de9af779685b9686"
+        ],
+        "security_group_rules_open_to_world": [
+          {
+            "group_id": "sg-8de9af779685b9686",
+            "protocol": "tcp",
+            "from_port": 443,
+            "to_port": 443,
+            "cidrs": [
+              "0.0.0.0/0"
+            ]
+          },
+          {
+            "group_id": "sg-8de9af779685b9686",
+            "protocol": "tcp",
+            "from_port": 80,
+            "to_port": 80,
+            "cidrs": [
+              "0.0.0.0/0"
+            ]
+          }
+        ],
+        "vpc_id": "vpc-95f886b1c5fea28f6"
+      },
+      "dns_records": [
+        "shop.example.com (A alias)"
+      ],
+      "base_severity": "medium",
+      "severity": "medium",
+      "severity_reason": "internet-facing load balancer (exposure depends on listeners/targets); confirmed reachable from the scanner",
+      "confirmation_status": "confirmed-reachable",
+      "confirmation": [
+        {
+          "host": "shop-alb-1.us-east-1.elb.amazonaws.com",
+          "addresses": [
+            "203.0.113.81"
+          ],
+          "ports": [
+            {
+              "port": 80,
+              "address": "203.0.113.81",
+              "tcp": "open",
+              "http": {
+                "method": "HEAD",
+                "status": 301,
+                "server": "awselb/2.0",
+                "location": "https://shop-alb-1.us-east-1.elb.amazonaws.com/"
+              }
+            }
+          ],
+          "status": "confirmed-reachable"
+        }
+      ],
+      "finding_id": "678118805379:us-east-1:elb:application-load-balancer:shop-alb"
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "region": "us-east-1",
+      "service": "rds",
+      "resource_type": "db-instance",
+      "resource_id": "legacy-reporting",
+      "arn": "arn:aws:rds:us-east-1:678118805379:db:legacy-reporting",
+      "targets": [
+        {
+          "host": "legacy-reporting.aaaaaaaaaa.us-east-1.rds.amazonaws.com",
+          "ports": [
+            3306
+          ],
+          "tls_ports": [],
+          "http_ports": []
+        }
+      ],
+      "exposure": "RDS DB instance is publicly accessible",
+      "tags": {
+        "app": "reporting",
+        "team": "analytics"
+      },
+      "owner": {
+        "account_id": "678118805379",
+        "account_name": "prod",
+        "app": "reporting",
+        "team": "analytics"
+      },
+      "details": {
+        "engine": "mysql",
+        "engine_version": "5.6.21",
+        "port": 3306,
+        "cluster": null,
+        "publicly_accessible": true,
+        "status": "available",
+        "vpc_security_groups": [
+          "sg-6297b50a924c30fb9"
+        ]
+      },
+      "dns_records": [],
+      "base_severity": "high",
+      "severity": "medium",
+      "severity_reason": "database instance is publicly accessible; lowered 1 level(s) because confirmation was filtered",
+      "confirmation_status": "filtered",
+      "confirmation": [
+        {
+          "host": "legacy-reporting.aaaaaaaaaa.us-east-1.rds.amazonaws.com",
+          "addresses": [
+            "203.0.113.95"
+          ],
+          "ports": [
+            {
+              "port": 3306,
+              "address": "203.0.113.95",
+              "tcp": "timeout",
+              "detail": "timed out"
+            }
+          ],
+          "status": "filtered"
+        }
+      ],
+      "finding_id": "678118805379:us-east-1:rds:db-instance:legacy-reporting"
+    },
+    {
+      "account_id": "955028756169",
+      "account_name": "dev",
+      "region": "eu-west-1",
+      "service": "ec2",
+      "resource_type": "instance",
+      "resource_id": "i-8353e4b823d1b8187",
+      "arn": "arn:aws:ec2:eu-west-1:955028756169:instance/i-8353e4b823d1b8187",
+      "targets": [
+        {
+          "host": "54.214.46.219",
+          "ports": [
+            5432
+          ],
+          "tls_ports": [],
+          "http_ports": []
+        }
+      ],
+      "exposure": "EC2 instance with a public IP address",
+      "tags": {
+        "Name": "dev-postgres",
+        "app": "sandbox",
+        "owner": "dev",
+        "environment": "dev"
+      },
+      "owner": {
+        "account_id": "955028756169",
+        "account_name": "dev",
+        "app": "sandbox",
+        "owner": "dev",
+        "environment": "dev"
+      },
+      "details": {
+        "name": "dev-postgres",
+        "public_ips": [
+          "54.214.46.219"
+        ],
+        "ipv6_addresses": [],
+        "public_dns": "ec2-54-214-46-219.eu-west-1.compute.amazonaws.com",
+        "state": "running",
+        "security_groups": [
+          "sg-317cdf8e866903306"
+        ],
+        "security_group_rules_open_to_world": [
+          {
+            "group_id": "sg-317cdf8e866903306",
+            "protocol": "tcp",
+            "from_port": 5432,
+            "to_port": 5432,
+            "cidrs": [
+              "0.0.0.0/0"
+            ]
+          }
+        ],
+        "open_to_world": true
+      },
+      "dns_records": [],
+      "base_severity": "high",
+      "severity": "medium",
+      "severity_reason": "public IP and world-open rule on all traffic or a sensitive port; lowered 1 level(s) because confirmation was filtered",
+      "confirmation_status": "filtered",
+      "confirmation": [
+        {
+          "host": "54.214.46.219",
+          "addresses": [
+            "203.0.113.66"
+          ],
+          "ports": [
+            {
+              "port": 5432,
+              "address": "203.0.113.66",
+              "tcp": "timeout",
+              "detail": "timed out"
+            }
+          ],
+          "status": "filtered"
+        }
+      ],
+      "finding_id": "955028756169:eu-west-1:ec2:instance:i-8353e4b823d1b8187"
+    },
+    {
+      "account_id": "955028756169",
+      "account_name": "dev",
+      "region": "eu-west-1",
+      "service": "eks",
+      "resource_type": "cluster",
+      "resource_id": "dev-cluster",
+      "arn": "arn:aws:eks:eu-west-1:955028756169:cluster/dev-cluster",
+      "targets": [
+        {
+          "host": "twduvhxj1m4xckc6e0cv.qsd.eu-west-1.eks.amazonaws.com",
+          "ports": [
+            443
+          ],
+          "tls_ports": [
+            443
+          ],
+          "http_ports": []
+        }
+      ],
+      "exposure": "EKS public API endpoint restricted by CIDR",
+      "tags": {
+        "environment": "dev"
+      },
+      "owner": {
+        "account_id": "955028756169",
+        "account_name": "dev",
+        "environment": "dev"
+      },
+      "details": {
+        "endpoint": "https://tWDuVHxJ1M4xCKc6e0CV.qsd.eu-west-1.eks.amazonaws.com/",
+        "endpoint_public_access": true,
+        "endpoint_private_access": null,
+        "public_access_cidrs": [
+          "198.51.100.0/24"
+        ],
+        "open_to_world": false,
+        "version": "1.19",
+        "status": "ACTIVE"
+      },
+      "dns_records": [],
+      "base_severity": "medium",
+      "severity": "medium",
+      "severity_reason": "public Kubernetes API restricted by CIDR; confirmed reachable from the scanner",
+      "confirmation_status": "confirmed-reachable",
+      "confirmation": [
+        {
+          "host": "twduvhxj1m4xckc6e0cv.qsd.eu-west-1.eks.amazonaws.com",
+          "addresses": [
+            "203.0.113.150"
+          ],
+          "ports": [
+            {
+              "port": 443,
+              "address": "203.0.113.150",
+              "tcp": "open",
+              "tls": {
+                "tls_version": "TLSv1.3",
+                "subject": "CN=twduvhxj1m4xckc6e0cv.qsd.eu-west-1.eks.amazonaws.com",
+                "issuer": "CN=Example CA",
+                "sans": [
+                  "twduvhxj1m4xckc6e0cv.qsd.eu-west-1.eks.amazonaws.com"
+                ],
+                "not_after": "2027-06-30T00:00:00+00:00",
+                "expired": false
+              },
+              "http": {
+                "method": "HEAD",
+                "status": 200,
+                "server": "example",
+                "location": null
+              }
+            }
+          ],
+          "status": "confirmed-reachable"
+        }
+      ],
+      "finding_id": "955028756169:eu-west-1:eks:cluster:dev-cluster"
+    },
+    {
+      "account_id": "955028756169",
+      "account_name": "dev",
+      "region": "eu-west-1",
+      "service": "elb",
+      "resource_type": "classic-load-balancer",
+      "resource_id": "dev-classic",
+      "arn": "",
+      "targets": [
+        {
+          "host": "dev-classic.us-east-1.elb.amazonaws.com",
+          "ports": [
+            80
+          ],
+          "tls_ports": [],
+          "http_ports": [
+            80
+          ]
+        }
+      ],
+      "exposure": "internet-facing classic load balancer",
+      "tags": {},
+      "owner": {
+        "account_id": "955028756169",
+        "account_name": "dev"
+      },
+      "details": {
+        "dns_name": "dev-classic.us-east-1.elb.amazonaws.com",
+        "scheme": "internet-facing",
+        "type": "classic",
+        "listeners": [
+          {
+            "port": 80,
+            "protocol": "HTTP",
+            "instance_port": 8080
+          }
+        ],
+        "security_groups": [
+          "sg-ec2a9f0b738909fad"
+        ],
+        "security_group_rules_open_to_world": [],
+        "vpc_id": "vpc-bec13deb5340b1e5e"
+      },
+      "dns_records": [],
+      "base_severity": "medium",
+      "severity": "medium",
+      "severity_reason": "internet-facing load balancer (exposure depends on listeners/targets); confirmed reachable from the scanner",
+      "confirmation_status": "confirmed-reachable",
+      "confirmation": [
+        {
+          "host": "dev-classic.us-east-1.elb.amazonaws.com",
+          "addresses": [
+            "203.0.113.99"
+          ],
+          "ports": [
+            {
+              "port": 80,
+              "address": "203.0.113.99",
+              "tcp": "open",
+              "http": {
+                "method": "HEAD",
+                "status": 301,
+                "server": "awselb/2.0",
+                "location": "https://dev-classic.us-east-1.elb.amazonaws.com/"
+              }
+            }
+          ],
+          "status": "confirmed-reachable"
+        }
+      ],
+      "finding_id": "955028756169:eu-west-1:elb:classic-load-balancer:dev-classic"
+    },
+    {
+      "account_id": "955028756169",
+      "account_name": "dev",
+      "region": "eu-west-1",
+      "service": "rds",
+      "resource_type": "db-instance",
+      "resource_id": "dev-db",
+      "arn": "arn:aws:rds:eu-west-1:955028756169:db:dev-db",
+      "targets": [
+        {
+          "host": "dev-db.aaaaaaaaaa.eu-west-1.rds.amazonaws.com",
+          "ports": [
+            5432
+          ],
+          "tls_ports": [],
+          "http_ports": []
+        }
+      ],
+      "exposure": "RDS DB instance is publicly accessible",
+      "tags": {
+        "app": "sandbox",
+        "environment": "dev"
+      },
+      "owner": {
+        "account_id": "955028756169",
+        "account_name": "dev",
+        "app": "sandbox",
+        "environment": "dev"
+      },
+      "details": {
+        "engine": "postgres",
+        "engine_version": "9.3.3",
+        "port": 5432,
+        "cluster": null,
+        "publicly_accessible": true,
+        "status": "available",
+        "vpc_security_groups": [
+          "sg-658809efb4561c180"
+        ]
+      },
+      "dns_records": [],
+      "base_severity": "high",
+      "severity": "medium",
+      "severity_reason": "database instance is publicly accessible; lowered 1 level(s) because confirmation was filtered",
+      "confirmation_status": "filtered",
+      "confirmation": [
+        {
+          "host": "dev-db.aaaaaaaaaa.eu-west-1.rds.amazonaws.com",
+          "addresses": [
+            "203.0.113.205"
+          ],
+          "ports": [
+            {
+              "port": 5432,
+              "address": "203.0.113.205",
+              "tcp": "timeout",
+              "detail": "timed out"
+            }
+          ],
+          "status": "filtered"
+        }
+      ],
+      "finding_id": "955028756169:eu-west-1:rds:db-instance:dev-db"
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "region": "global",
+      "service": "cloudfront",
+      "resource_type": "distribution",
+      "resource_id": "FVUPCNJODN9IL",
+      "arn": "arn:aws:cloudfront::678118805379:distribution/FVUPCNJODN9IL",
+      "targets": [
+        {
+          "host": "x78fv8mgti0vm.cloudfront.net",
+          "ports": [
+            80,
+            443
+          ],
+          "tls_ports": [
+            443
+          ],
+          "http_ports": [
+            80
+          ]
+        }
+      ],
+      "exposure": "CloudFront distribution",
+      "tags": {},
+      "owner": {
+        "account_id": "678118805379",
+        "account_name": "prod"
+      },
+      "details": {
+        "domain_name": "x78fv8mgti0vm.cloudfront.net",
+        "aliases": [
+          "www.example.com"
+        ],
+        "origins": [
+          {
+            "id": "alb",
+            "domain_name": "shop-alb-1.us-east-1.elb.amazonaws.com",
+            "origin_path": "",
+            "type": "custom"
+          }
+        ],
+        "enabled": true,
+        "status": "Deployed",
+        "web_acl_id": ""
+      },
+      "dns_records": [
+        "www.example.com (A alias)"
+      ],
+      "base_severity": "low",
+      "severity": "low",
+      "severity_reason": "CloudFront distribution is a deliberate public entry point; confirmed reachable from the scanner",
+      "confirmation_status": "confirmed-reachable",
+      "confirmation": [
+        {
+          "host": "x78fv8mgti0vm.cloudfront.net",
+          "addresses": [
+            "203.0.113.132"
+          ],
+          "ports": [
+            {
+              "port": 80,
+              "address": "203.0.113.132",
+              "tcp": "open",
+              "http": {
+                "method": "HEAD",
+                "status": 301,
+                "server": "awselb/2.0",
+                "location": "https://x78fv8mgti0vm.cloudfront.net/"
+              }
+            },
+            {
+              "port": 443,
+              "address": "203.0.113.132",
+              "tcp": "open",
+              "tls": {
+                "tls_version": "TLSv1.3",
+                "subject": "CN=x78fv8mgti0vm.cloudfront.net",
+                "issuer": "CN=Example CA",
+                "sans": [
+                  "x78fv8mgti0vm.cloudfront.net"
+                ],
+                "not_after": "2027-06-30T00:00:00+00:00",
+                "expired": false
+              },
+              "http": {
+                "method": "HEAD",
+                "status": 200,
+                "server": "example",
+                "location": null
+              }
+            }
+          ],
+          "status": "confirmed-reachable"
+        }
+      ],
+      "finding_id": "678118805379:global:cloudfront:distribution:FVUPCNJODN9IL"
+    },
+    {
+      "account_id": "955028756169",
+      "account_name": "dev",
+      "region": "eu-west-1",
+      "service": "ec2",
+      "resource_type": "elastic-ip",
+      "resource_id": "eipalloc-548454324eef26388",
+      "arn": "",
+      "targets": [
+        {
+          "host": "127.122.62.86",
+          "ports": [],
+          "tls_ports": [],
+          "http_ports": []
+        }
+      ],
+      "exposure": "Elastic IP not associated with an instance",
+      "tags": {},
+      "owner": {
+        "account_id": "955028756169",
+        "account_name": "dev"
+      },
+      "details": {
+        "public_ip": "127.122.62.86",
+        "instance_id": "",
+        "network_interface_id": "",
+        "association_id": null
+      },
+      "dns_records": [],
+      "base_severity": "low",
+      "severity": "low",
+      "severity_reason": "allocated Elastic IP; confirmed reachable from the scanner",
+      "confirmation_status": "confirmed-reachable",
+      "confirmation": [
+        {
+          "host": "127.122.62.86",
+          "addresses": [
+            "203.0.113.65"
+          ],
+          "ports": [
+            {
+              "port": 443,
+              "address": "203.0.113.65",
+              "tcp": "open"
+            }
+          ],
+          "status": "confirmed-reachable"
+        }
+      ],
+      "finding_id": "955028756169:eu-west-1:ec2:elastic-ip:eipalloc-548454324eef26388"
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "region": "us-east-1",
+      "service": "elb",
+      "resource_type": "network-load-balancer",
+      "resource_id": "payments-nlb",
+      "arn": "arn:aws:elasticloadbalancing:us-east-1:678118805379:loadbalancer/app/payments-nlb/58241603a7fb7cf3",
+      "targets": [
+        {
+          "host": "payments-nlb-1.us-east-1.elb.amazonaws.com",
+          "ports": [
+            8443
+          ],
+          "tls_ports": [],
+          "http_ports": []
+        }
+      ],
+      "exposure": "internet-facing load balancer",
+      "tags": {
+        "app": "payments",
+        "team": "payments",
+        "environment": "prod"
+      },
+      "owner": {
+        "account_id": "678118805379",
+        "account_name": "prod",
+        "app": "payments",
+        "team": "payments",
+        "environment": "prod"
+      },
+      "details": {
+        "dns_name": "payments-nlb-1.us-east-1.elb.amazonaws.com",
+        "scheme": "internet-facing",
+        "type": "network",
+        "listeners": [
+          {
+            "port": 8443,
+            "protocol": "TCP"
+          }
+        ],
+        "security_groups": [],
+        "security_group_rules_open_to_world": [],
+        "vpc_id": "vpc-95f886b1c5fea28f6"
+      },
+      "dns_records": [],
+      "base_severity": "medium",
+      "severity": "info",
+      "severity_reason": "internet-facing load balancer (exposure depends on listeners/targets); lowered 2 level(s) because confirmation was unreachable",
+      "confirmation_status": "unreachable",
+      "confirmation": [
+        {
+          "host": "payments-nlb-1.us-east-1.elb.amazonaws.com",
+          "addresses": [
+            "203.0.113.133"
+          ],
+          "ports": [
+            {
+              "port": 8443,
+              "address": "203.0.113.133",
+              "tcp": "refused",
+              "detail": "connection refused"
+            }
+          ],
+          "status": "unreachable"
+        }
+      ],
+      "finding_id": "678118805379:us-east-1:elb:network-load-balancer:payments-nlb"
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "region": "us-east-1",
+      "service": "lambda",
+      "resource_type": "function-url",
+      "resource_id": "report-export",
+      "arn": "arn:aws:lambda:us-east-1:678118805379:function:report-export",
+      "targets": [
+        {
+          "host": "ec63fa46d6d344f3aec44e69b3161d25.lambda-url.us-east-1.on.aws",
+          "ports": [
+            443
+          ],
+          "tls_ports": [
+            443
+          ],
+          "http_ports": []
+        }
+      ],
+      "exposure": "Lambda function URL with AuthType AWS_IAM",
+      "tags": {
+        "app": "reports",
+        "owner": "finance"
+      },
+      "owner": {
+        "account_id": "678118805379",
+        "account_name": "prod",
+        "app": "reports",
+        "owner": "finance"
+      },
+      "details": {
+        "function_url": "https://ec63fa46d6d344f3aec44e69b3161d25.lambda-url.us-east-1.on.aws",
+        "auth_type": "AWS_IAM",
+        "invoke_mode": "Buffered",
+        "cors": null
+      },
+      "dns_records": [],
+      "base_severity": "low",
+      "severity": "info",
+      "severity_reason": "function URL requires AWS_IAM authentication; lowered 2 level(s) because confirmation was unreachable",
+      "confirmation_status": "unreachable",
+      "confirmation": [
+        {
+          "host": "ec63fa46d6d344f3aec44e69b3161d25.lambda-url.us-east-1.on.aws",
+          "addresses": [
+            "203.0.113.28"
+          ],
+          "ports": [
+            {
+              "port": 443,
+              "address": "203.0.113.28",
+              "tcp": "refused",
+              "detail": "connection refused"
+            }
+          ],
+          "status": "unreachable"
+        }
+      ],
+      "finding_id": "678118805379:us-east-1:lambda:function-url:report-export"
+    }
+  ],
+  "errors": [],
+  "dns_records": [
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "zone_id": "DDORHZENNT5QGQASKZQIIE",
+      "zone_name": "example.com",
+      "name": "assets-old.example.com",
+      "type": "CNAME",
+      "values": [
+        "example-retired-assets.s3-website-us-east-1.amazonaws.com"
+      ],
+      "alias": false
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "zone_id": "DDORHZENNT5QGQASKZQIIE",
+      "zone_name": "example.com",
+      "name": "blog.example.com",
+      "type": "CNAME",
+      "values": [
+        "examplecorp.wordpress.com"
+      ],
+      "alias": false
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "zone_id": "DDORHZENNT5QGQASKZQIIE",
+      "zone_name": "example.com",
+      "name": "legacy-cdn.example.com",
+      "type": "CNAME",
+      "values": [
+        "d111111abcdef8.cloudfront.net"
+      ],
+      "alias": false
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "zone_id": "DDORHZENNT5QGQASKZQIIE",
+      "zone_name": "example.com",
+      "name": "old-portal.example.com",
+      "type": "CNAME",
+      "values": [
+        "portal-lb-1234567890.us-east-1.elb.amazonaws.com"
+      ],
+      "alias": false
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "zone_id": "DDORHZENNT5QGQASKZQIIE",
+      "zone_name": "example.com",
+      "name": "shop.example.com",
+      "type": "A",
+      "values": [
+        "shop-alb-1.us-east-1.elb.amazonaws.com"
+      ],
+      "alias": true
+    },
+    {
+      "account_id": "678118805379",
+      "account_name": "prod",
+      "zone_id": "DDORHZENNT5QGQASKZQIIE",
+      "zone_name": "example.com",
+      "name": "www.example.com",
+      "type": "A",
+      "values": [
+        "x78fv8mgti0vm.cloudfront.net"
+      ],
+      "alias": true
+    }
+  ]
+}
